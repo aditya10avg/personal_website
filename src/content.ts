@@ -240,7 +240,15 @@ export const accolades: Accolade[] = [
       { src: "/proof/pinata-certificate.webp", alt: "Piñata Pitch certificate of distinction for representing Calley AI at the semifinals", caption: "Certificate of distinction" },
     ],
   },
-  { name: "Plaksha University Young Technology Scholars", detail: "100% scholarship, residential hardware and robotics program" },
+  {
+    name: "Plaksha University Young Technology Scholars",
+    year: "2024",
+    detail: "100% scholarship, two-week residential program. Built a body-worn sensor for Parkinson's with my team.",
+    media: [
+      { src: "/proof/plaksha-certificate.webp", alt: "Plaksha University certificate of recognition for completing Young Technology Scholars, June 2024", caption: "Certificate of recognition" },
+      { src: "/proof/plaksha-letter.webp", alt: "Plaksha University letter of appreciation for the YTS 2024 cohort, project: BWS for PD", caption: "Letter of appreciation" },
+    ],
+  },
   { name: "The Knowledge Society", detail: "90% scholarship, 95% entrance score. Declined for a schedule clash" },
   { name: "Antler", detail: "Selected into the global founder community" },
   {
