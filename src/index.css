@@ -4,48 +4,132 @@
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply bg-ink text-bone font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     font-size: 1.0625rem;
     line-height: 1.6;
+    font-feature-settings: "ss01";
   }
 
   ::selection {
-    @apply bg-haldi text-ink;
+    @apply bg-clay text-card;
   }
 
   a {
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.22em;
     text-decoration-thickness: 1px;
   }
 
   :focus-visible {
-    outline: 2px solid #e9b425;
+    outline: 2px solid #b4532e;
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
 }
 
 @layer components {
   .link {
-    @apply underline decoration-rule hover:decoration-haldi hover:text-haldi transition-colors;
+    @apply underline decoration-rule hover:decoration-clay hover:text-clay transition-colors duration-300;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.14em] text-stone;
   }
 
   .section-title {
-    @apply font-display font-bold text-3xl md:text-4xl tracking-tight text-bone;
+    @apply font-sans font-semibold text-4xl md:text-5xl tracking-[-0.035em] leading-[1.02] text-ink;
   }
 
-  /* The funnel bars grow once, when the funnel scrolls into view. */
+  .tick {
+    @apply pl-5 relative;
+  }
+  .tick::before {
+    content: "";
+    @apply absolute left-0 top-[0.72em] h-px w-2.5 bg-clay;
+  }
+
+  /* Scroll reveal: elements fade and rise once, as they enter the viewport. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Funnel bars grow once, when the funnel scrolls into view. */
   .funnel-bar {
     width: 0;
-    transition: width 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: width 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--d, 0ms);
   }
   .funnel-on .funnel-bar {
     width: var(--w);
+  }
+
+  /* Slow, endless logo-style strip of company names. */
+  .marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* The illustration bobs very gently. */
+  .float {
+    animation: float 7s ease-in-out infinite;
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-6px) rotate(-0.6deg);
+    }
+  }
+
+  .proof-thumb {
+    @apply block overflow-hidden rounded-xl border border-rule bg-card shadow-soft transition-all duration-500 ease-out;
+  }
+  .proof-thumb:hover {
+    @apply shadow-lift -translate-y-0.5;
+  }
+  .proof-thumb img {
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .proof-thumb:hover img {
+    transform: scale(1.025);
+  }
+
+  dialog.lightbox {
+    @apply bg-transparent p-0 max-w-none max-h-none w-screen h-screen;
+  }
+  dialog.lightbox::backdrop {
+    background: rgba(30, 28, 25, 0.72);
+    backdrop-filter: blur(6px);
+  }
+  dialog.lightbox[open] .lightbox-inner {
+    animation: pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
   }
 }
 
@@ -53,7 +137,19 @@
   html {
     scroll-behavior: auto;
   }
-  .funnel-bar {
+  .reveal {
+    opacity: 1;
+    transform: none;
     transition: none;
+  }
+  .funnel-bar,
+  .proof-thumb,
+  .proof-thumb img {
+    transition: none;
+  }
+  .marquee-track,
+  .float,
+  dialog.lightbox[open] .lightbox-inner {
+    animation: none;
   }
 }

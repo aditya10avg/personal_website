@@ -5,7 +5,6 @@ import { links } from "@/content";
 const nav = [
   { to: "/", label: "Work", end: true },
   { to: "/story", label: "Story", end: false },
-  { to: "/quotes", label: "Quotes", end: false },
 ];
 
 const socials = [
@@ -27,30 +26,40 @@ const Layout = () => {
     <div className="min-h-screen flex flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-haldi focus:text-ink focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:text-card focus:px-4 focus:py-2"
       >
         Skip to content
       </a>
-      <header className="border-b border-rule">
-        <div className="mx-auto max-w-page px-5 md:px-8 h-16 flex items-center justify-between gap-6">
-          <Link to="/" className="font-display font-bold text-lg tracking-tight hover:text-haldi transition-colors">
+      <header className="sticky top-0 z-40 border-b border-rule/70 bg-paper/75 backdrop-blur-xl backdrop-saturate-150">
+        <div className="mx-auto max-w-page px-5 md:px-8 h-14 flex items-center justify-between gap-6">
+          <Link to="/" className="font-semibold tracking-[-0.02em] hover:text-clay transition-colors duration-300">
             Aditya Gayakwad
           </Link>
           <nav aria-label="Main">
-            <ul className="flex items-center gap-5 text-[0.95rem]">
+            <ul className="flex items-center gap-1 text-[0.95rem]">
               {nav.map((item) => (
                 <li key={item.to}>
                   <NavLink
                     to={item.to}
                     end={item.end}
                     className={({ isActive }) =>
-                      isActive ? "text-haldi" : "text-ash hover:text-bone transition-colors"
+                      `rounded-full px-3.5 py-1.5 transition-colors duration-300 ${
+                        isActive ? "bg-ink text-card" : "text-stone hover:text-ink"
+                      }`
                     }
                   >
                     {item.label}
                   </NavLink>
                 </li>
               ))}
+              <li>
+                <a
+                  href={`mailto:${links.email}`}
+                  className="ml-2 hidden sm:inline-block rounded-full border border-rule px-3.5 py-1.5 text-ink hover:border-clay hover:text-clay transition-colors duration-300"
+                >
+                  Email me
+                </a>
+              </li>
             </ul>
           </nav>
         </div>
@@ -60,15 +69,15 @@ const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-rule mt-24">
-        <div className="mx-auto max-w-page px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-ash">
-          <a href={`mailto:${links.email}`} className="link text-bone">
+      <footer className="border-t border-rule mt-32">
+        <div className="mx-auto max-w-page px-5 md:px-8 py-10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-stone">
+          <a href={`mailto:${links.email}`} className="link text-ink">
             {links.email}
           </a>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {socials.map((s) => (
               <li key={s.href}>
-                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-bone transition-colors">
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-ink transition-colors">
                   {s.label}
                 </a>
               </li>

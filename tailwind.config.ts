@@ -5,21 +5,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#101214",
-        raised: "#181B1E",
-        rule: "#2B2F33",
-        bone: "#ECE7DD",
-        ash: "#8F8C85",
-        haldi: "#E9B425",
+        paper: "#F4F0E8",
+        card: "#FBF9F5",
+        ink: "#1E1C19",
+        stone: "#6B655C",
+        rule: "#E1DACD",
+        clay: "#B4532E",
+        moss: "#5E6B45",
       },
       fontFamily: {
-        sans: ["'IBM Plex Sans'", "system-ui", "sans-serif"],
-        display: ["'IBM Plex Sans Condensed'", "'IBM Plex Sans'", "sans-serif"],
-        mono: ["'IBM Plex Mono'", "ui-monospace", "monospace"],
+        sans: ["Geist", "system-ui", "-apple-system", "sans-serif"],
+        serif: ["'Instrument Serif'", "Georgia", "serif"],
+        mono: ["'Geist Mono'", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        measure: "40rem",
-        page: "68rem",
+        measure: "38rem",
+        page: "72rem",
+      },
+      boxShadow: {
+        soft: "0 1px 2px rgba(30,28,25,0.04), 0 8px 24px -12px rgba(30,28,25,0.12)",
+        lift: "0 2px 4px rgba(30,28,25,0.05), 0 18px 40px -16px rgba(30,28,25,0.22)",
       },
     },
   },

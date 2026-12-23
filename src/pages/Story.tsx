@@ -1,28 +1,44 @@
 import { Link } from "react-router-dom";
+import Proof from "@/components/Proof";
+import Reveal from "@/components/Reveal";
 import { links } from "@/content";
 
-const Chapter = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="grid md:grid-cols-[14rem_1fr] gap-x-12 gap-y-4 pt-16">
-    <h2 className="section-title text-2xl md:text-3xl">{title}</h2>
-    <div className="max-w-measure space-y-5 text-lg leading-[1.7]">{children}</div>
-  </section>
+const Chapter = ({ n, title, children }: { n: string; title: string; children: React.ReactNode }) => (
+  <Reveal as="section" className="grid md:grid-cols-[12rem_1fr] gap-x-12 gap-y-4 pt-20">
+    <div>
+      <p className="eyebrow">{n}</p>
+      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em] leading-tight md:sticky md:top-24">
+        {title}
+      </h2>
+    </div>
+    <div className="max-w-measure space-y-5 text-lg leading-[1.75]">{children}</div>
+  </Reveal>
 );
 
 const Story = () => (
-  <article className="mx-auto max-w-page px-5 md:px-8 pt-16 md:pt-24">
-    <header className="grid md:grid-cols-[14rem_1fr] gap-x-12">
-      <div />
-      <div className="max-w-measure">
-        <h1 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-5xl md:text-7xl">
-          From a village of 100 houses
-        </h1>
-        <p className="mt-6 text-lg text-ash">
-          The long version: where I come from, what I've failed at, and where I'm going.
-        </p>
-      </div>
-    </header>
+  <article className="mx-auto max-w-page px-5 md:px-8 pt-14 md:pt-24">
+    <Reveal as="section" className="max-w-4xl">
+      <p className="eyebrow">My story</p>
+      <h1 className="mt-4 font-semibold tracking-[-0.05em] leading-[0.95] text-5xl md:text-8xl">
+        From a village of <span className="font-serif italic font-normal text-clay">100 houses</span>.
+      </h1>
+      <p className="mt-6 text-xl text-stone max-w-measure">
+        The long version: where I come from, what I've failed at, and where I'm going.
+      </p>
+    </Reveal>
 
-    <Chapter title="Where I come from">
+    <Reveal className="mt-12">
+      <Proof
+        media={{
+          src: "/proof/village.webp",
+          alt: "Satellite view of farm fields and houses around Chak Vitthalwada, Chandrapur district",
+          caption: "Chak Vitthalwada, from above",
+        }}
+        aspect="aspect-[16/6]"
+      />
+    </Reveal>
+
+    <Chapter n="01" title="Where I come from">
       <p>
         I was born and raised in Chak Vitthalwada, a village in Chandrapur district, Maharashtra. About 100 houses. No
         proper internet, no proper water supply. When I was in middle school the whole village had a handful of
@@ -38,7 +54,7 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <Chapter title="Kota, and the turn">
+    <Chapter n="02" title="Kota, and the turn">
       <p>
         I was good at school. I scored 95% in CBSE Class X, top 1 percentile in the country, and won a merit scholarship
         to study in Kota. I was supposed to become a doctor and did the NEET coaching.
@@ -59,15 +75,26 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <Chapter title="I ask">
+    <Chapter n="03" title="I ask">
       <p>
-        My school didn't take part in the Science Olympiad. A friend and I lobbied for a month, recruited 20 classmates,
-        and got the school in. I ranked 45th in the state.
+        My school didn't take part in olympiads. A friend and I lobbied for a month, recruited 20 classmates, and got the
+        school in. I came first in my class and 43rd in the state.
       </p>
       <p>
-        In 12th grade I cold-emailed the director of Harvard's Venture Tech Summer Program. I had no qualification for it
-        except the email. I got in on a 100% scholarship.
+        In 12th grade I applied to the Harvard Ventures-TECH Summer Program and couldn't pay the application fee. So I
+        wrote and asked for a waiver. The organiser who replied paid the fee himself. Then I was selected on full
+        financial aid.
       </p>
+      <div className="grid grid-cols-2 gap-3 py-2">
+        <Proof
+          media={{ src: "/proof/hvtsp-reply.webp", alt: "Reply offering to cover the application fee personally", caption: "The reply" }}
+          aspect="aspect-[4/3]"
+        />
+        <Proof
+          media={{ src: "/proof/hvtsp-certificate.webp", alt: "HVTSP certificate of completion", caption: "Three months later" }}
+          aspect="aspect-[4/3]"
+        />
+      </div>
       <p>
         I have no network, so I built a list of 228 people I wanted to learn from and wrote to them. Twelve replied. One
         of them, a scientist who grew up much the way I did, took a call and told me what he thought I should do next.
@@ -79,7 +106,7 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <Chapter title="Two companies that didn't make it">
+    <Chapter n="04" title="Two companies that didn't make it">
       <p>
         At 18 I co-founded Calley AI, a voice AI agent for sales and recruitment teams, with people I met at the Harvard
         program. I spoke to more than 20 potential customers in the first month, we shipped in 8 days, and we got
@@ -97,14 +124,14 @@ const Story = () => (
         acceptance.
       </p>
       <p>Each one taught me one rule.</p>
-      <ul className="space-y-2 pl-5 list-disc marker:text-haldi">
-        <li>Sell before you build.</li>
-        <li>Pick a niche you can defend.</li>
-        <li>A co-founder's commitment matters more than their skill.</li>
+      <ul className="space-y-2">
+        <li className="tick">Sell before you build.</li>
+        <li className="tick">Pick a niche you can defend.</li>
+        <li className="tick">A co-founder's commitment matters more than their skill.</li>
       </ul>
     </Chapter>
 
-    <Chapter title="How I work">
+    <Chapter n="05" title="How I work">
       <p>
         I don't wait for the right moment. I run many experiments at once, thanks to AI, and watch which one moves. I
         time-block every day and do only the thing in the slot.
@@ -120,7 +147,7 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <Chapter title="Now">
+    <Chapter n="06" title="Now">
       <p>
         <a href={links.growsta} target="_blank" rel="noopener noreferrer" className="link">
           Growsta
@@ -142,7 +169,7 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <Chapter title="Where I'm going">
+    <Chapter n="07" title="Where I'm going">
       <p>
         I want to build a generational company: at least a billion dollars in annual revenue, starting by changing how
         marketing and distribution work around the world, not just in one region. Growsta is the first step, because it
@@ -159,7 +186,7 @@ const Story = () => (
       </p>
     </Chapter>
 
-    <section className="grid md:grid-cols-[14rem_1fr] gap-x-12 pt-16">
+    <Reveal as="section" className="grid md:grid-cols-[12rem_1fr] gap-x-12 pt-20">
       <div />
       <p className="max-w-measure text-lg">
         That's the story so far. See <Link to="/" className="link">what I've done</Link>, or write to me at{" "}
@@ -168,7 +195,7 @@ const Story = () => (
         </a>
         .
       </p>
-    </section>
+    </Reveal>
   </article>
 );
 

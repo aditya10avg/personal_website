@@ -1,6 +1,8 @@
 // Every fact shown on the site lives here. Edit this file to update the site.
-// Sources: CV (Dec 2026), "Weird Experiments & Achievements" outcomes doc,
-// and the Emergent Ventures draft. Where those disagreed, the CV wins.
+// Sources: CV (Dec 2026), "Weird Experiments & Achievements" outcomes doc, the
+// Emergent Ventures draft, and the evidence pack (certificates, emails). Where a
+// certificate or email disagrees with a doc, the certificate or email wins.
+// Proof images live in /public/proof. Third-party names and addresses in them are blurred.
 
 export const links = {
   email: "adityavg1005@gmail.com",
@@ -12,12 +14,14 @@ export const links = {
   growsta: "https://promptlanex.com/",
 };
 
+export type Media = { src: string; alt: string; caption?: string };
+
 export const pastList: string[] = [
-  "Sent 12,504 LinkedIn connection requests across four workspaces in eight months and turned them into 289 interested leads, without a single InMail.",
+  "Sent 12,504 LinkedIn connection requests in eight months and turned them into 289 interested leads, without a single InMail.",
   "Wrote 184 cold emails by hand and got replies from people at Uber, Google, Disney, Accenture and JPMorgan.",
-  "Cold-emailed the director of Harvard's Venture Tech Summer Program in 12th grade and got in on a 100% scholarship.",
-  "Shipped two products in 8 days each and onboarded about 35 startups across them in their first months.",
-  "Signed two paying clients for Growsta before the product existed.",
+  "Asked Harvard for an application fee waiver in 12th grade. Got in on full financial aid.",
+  "Shipped two products in 8 days each and onboarded about 35 startups across them.",
+  "Sold Growsta to two paying clients before the product existed.",
 ];
 
 export type FunnelStep = { label: string; value: number; note?: string };
@@ -33,72 +37,85 @@ export const funnel: FunnelStep[] = [
 export const bestCampaigns = [
   { value: "63.7%", label: "acceptance on the best campaign", detail: "249 of 391 requests" },
   { value: "55.6%", label: "reply rate on the best campaign", detail: "99 of 178 messages" },
-  { value: "48.2%", label: "average acceptance across selected campaigns" },
-  { value: "39.4%", label: "average reply rate across selected campaigns" },
+  { value: "48.2%", label: "average acceptance, selected campaigns" },
+  { value: "39.4%", label: "average reply rate, selected campaigns" },
 ];
+
+export const outboundProof: Media = {
+  src: "/proof/outbound-report.webp",
+  alt: "Page of the outbound performance report showing 289 interested leads and the combined results table",
+  caption: "From the outbound report, 1 Jan to 16 Aug 2026",
+};
 
 // Company names only. The people who replied are not named, on purpose.
 export const replyCompanies = [
-  "Uber",
-  "Google",
-  "Disney",
-  "Wayfair",
-  "Accenture",
-  "JPMorgan",
-  "Bank of America",
-  "PNC",
-  "Biogen",
-  "Nuro",
-  "UConn",
-  "Samba TV",
-  "SEON",
-  "Zühlke",
-  "Sayari",
-  "AutoRABIT",
-  "Affinity Global",
-  "Typeface",
-  "Aira",
-  "Wander",
+  "Uber", "Google", "Disney", "Wayfair", "Accenture", "JPMorgan", "Bank of America", "PNC", "Biogen", "Nuro",
+  "UConn", "Samba TV", "SEON", "Zühlke", "Sayari", "AutoRABIT", "Affinity Global", "Typeface", "Aira", "Wander",
 ];
 
-export type Experiment = { title: string; body: string; link?: string };
+export type Experiment = { title: string; body: string; media?: Media[]; tag?: string };
 
 export const experiments: Experiment[] = [
   {
-    title: "Homework arbitrage",
-    body: "Bought homework from one group of classmates and sold it to another at a markup. My first margin.",
+    tag: "Age 12",
+    title: "Lobbied my school into an olympiad",
+    body: "My school didn't take part in olympiads. A friend and I lobbied for a month, recruited 20 classmates, and got it in. I came first in my class and 43rd in the state.",
+    media: [
+      {
+        src: "/proof/olympiad.webp",
+        alt: "International Talent Hunt Olympiad 2018 certificate: Class 7, 1st in class, state rank 43",
+        caption: "International Talent Hunt Olympiad 2018",
+      },
+    ],
   },
   {
-    title: "Lobbied my school into an olympiad",
-    body: "My school didn't take part in the Science Olympiad. A friend and I lobbied for a month, recruited 20 classmates, and got it in. I ranked 45th in the state.",
+    tag: "12th grade",
+    title: "One email to Harvard",
+    body: "I couldn't pay the application fee for the Harvard Ventures-TECH Summer Program, so I wrote and asked for a waiver. The organiser who replied covered my fee himself. Then I got in on full financial aid.",
+    media: [
+      { src: "/proof/hvtsp-reply.webp", alt: "Reply from the Harvard program organiser offering to cover the application fee personally", caption: "The reply, 1 May 2024" },
+      { src: "/proof/hvtsp-letter.webp", alt: "HVTSP selection letter: selected on full financial aid", caption: "Selected on full financial aid" },
+    ],
+  },
+  {
+    tag: "Dec 2026",
+    title: "A cold email to every Formula 1 team",
+    body: "I want to build motorsport in India one day. So I wrote to F1 teams and circuits, as a fan from a village, asking for one seat at a 2027 Grand Prix. Yas Marina's commercial team wrote back.",
+    media: [
+      { src: "/proof/f1-inbox.webp", alt: "Sent folder of emails to Formula 1 teams and circuits, recipients blurred", caption: "41 emails in two days. Names blurred." },
+    ],
+  },
+  {
+    tag: "Dec 2026",
+    title: "228 people I wanted to learn from",
+    body: "I have no network, so I built a list of founders, scientists and leaders and wrote to them. Most had never heard of me. Twelve replied, and one took a call and told me what to do next.",
+    media: [
+      { src: "/proof/mentor-inbox.webp", alt: "Gmail label mentor-outreach with 86 threads, names and previews blurred", caption: "The mentor-outreach label. Names blurred." },
+    ],
+  },
+  {
+    tag: "2026",
+    title: "Pre-sold Growsta before it existed",
+    body: "We pitched an AI growth team to small businesses before we had built one, to see who would pay. Two signed and paid in the first two weeks.",
+    media: [{ src: "/proof/growsta.webp", alt: "Growsta homepage: The AI growth team for small businesses", caption: "What we built after they paid" }],
+  },
+  {
+    tag: "Childhood",
+    title: "Learned to code on a phone",
+    body: "No laptop, no home internet. To download anything I travelled 13 km to the nearest WiFi.",
+    media: [{ src: "/proof/village.webp", alt: "Satellite view of farm fields around Chak Vitthalwada village", caption: "Home, from above" }],
+  },
+  {
+    title: "Homework arbitrage",
+    body: "Bought homework from one group of classmates and sold it to another at a markup. My first margin.",
   },
   {
     title: "A vacuum cleaner from scrap",
     body: "As a kid I built a working vacuum cleaner and a human-following robot out of scrap. Also a heating-coil water heater, which taught me thermal safety the hard way.",
   },
   {
-    title: "Learned to code on a phone",
-    body: "No laptop, no home internet. To download anything I travelled 13 km to the nearest WiFi.",
-  },
-  {
-    title: "One email to Harvard",
-    body: "I had no qualifications for Harvard's Venture Tech Summer Program, so I wrote to the director. I got in on a 100% scholarship.",
-  },
-  {
-    title: "228 cold emails to people I wanted to learn from",
-    body: "Most had never heard of me. 12 replied, including two professors at George Mason University, one of whom took a call and told me what to do next.",
-  },
-  {
     title: "A job-hunting agent, built on a Friday night",
     body: "Instead of applying to jobs, I spent one Friday night building an autonomous agent that applies for me.",
-  },
-  {
-    title: "Pre-sold things that didn't exist yet",
-    body: "Deal Scout, a tool to find brand deals for creators, and an SEO service. I pitched both to buyers before building, to see who would pay.",
-  },
-  {
-    title: "Pitched Formula 1 circuits",
-    body: "I want to build motorsport in India one day, so I asked F1 circuits for sponsored places at their events. Yas Marina's commercial team wrote back.",
   },
 ];
 
@@ -109,7 +126,7 @@ export type Venture = {
   summary: string;
   facts: string[];
   link?: { href: string; label: string };
-  image?: string;
+  media?: Media;
 };
 
 export const ventures: Venture[] = [
@@ -122,9 +139,10 @@ export const ventures: Venture[] = [
     facts: [
       "2 paying clients in the first two weeks, before the product existed",
       "5 beta businesses on performance-linked terms",
-      "~$500 in revenue with no outside funding",
+      "~$200 in revenue with no outside funding",
     ],
     link: { href: links.growsta, label: "promptlanex.com" },
+    media: { src: "/proof/growsta.webp", alt: "Growsta homepage" },
   },
   {
     name: "Essora",
@@ -132,25 +150,22 @@ export const ventures: Venture[] = [
     years: "2024 – 2025",
     summary:
       "AI sales intelligence and in-app onboarding for long B2B sales cycles. I shut it down when the category filled up and I couldn't answer why us.",
-    facts: [
-      "MVP live in 8 days with $0 of outside capital",
-      "20 startups onboarded in the first 30 days",
-      "2 mid-market pilot requests",
-    ],
+    facts: ["MVP live in 8 days with $0 of outside capital", "20 startups onboarded in the first 30 days", "2 mid-market pilot requests"],
   },
   {
     name: "Calley AI",
     role: "Co-founder",
     years: "2024 – 2025",
     summary:
-      "A voice AI agent that cold-calls leads, qualifies them and books meetings for sales and recruitment teams. Started during the Harvard Venture Tech program. We wound it down when my co-founder left for university in the US.",
+      "A voice AI agent that cold-calls leads, qualifies them and books meetings for sales and recruitment teams. Started during the Harvard program. We wound it down when my co-founder left for university in the US.",
     facts: [
       "Working prototype in 8 days",
       "20+ customer discovery calls in the first month",
       "~15 startups onboarded in 30 days, ~$5K in pipeline",
+      "Piñata Pitch semifinalist, from 120 submissions",
     ],
     link: { href: "https://youtu.be/K0pzPqWGrfU", label: "Watch the demo" },
-    image: "/images/projects/calley-ai.png",
+    media: { src: "/images/projects/calley-ai.webp", alt: "Calley AI product screenshot" },
   },
 ];
 
@@ -183,23 +198,11 @@ export const builds: Build[] = [
   {
     name: "Parkinson's tremor wearable",
     body: "A watch-like sensor that reads hand tremors by frequency and amplitude. When the hardware alone wasn't accurate enough, I added a voice model.",
-    image: "/images/projects/parkinsons-wearable.png",
+    image: "/images/projects/parkinsons-wearable.webp",
   },
-  {
-    name: "VoiceDoc",
-    body: "Detects Parkinson's symptoms from voice: tone, jitter and pitch variation.",
-    href: "https://github.com/aditya10avg/voice_doc",
-  },
-  {
-    name: "Pixie Style Transformer",
-    body: "Open-source image-to-art generator. 700+ users in its first 24 hours.",
-    href: "https://github.com/aditya10avg/pixie-style-transformer",
-  },
-  {
-    name: "Protect",
-    body: "An LLM that flags financial scam calls from speech patterns and the jargon scammers use.",
-    href: "https://github.com/aditya10avg/Protect",
-  },
+  { name: "VoiceDoc", body: "Detects Parkinson's symptoms from voice: tone, jitter and pitch variation.", href: "https://github.com/aditya10avg/voice_doc" },
+  { name: "Pixie Style Transformer", body: "Open-source image-to-art generator. 700+ users in its first 24 hours.", href: "https://github.com/aditya10avg/pixie-style-transformer" },
+  { name: "Protect", body: "An LLM that flags financial scam calls from speech patterns and the jargon scammers use.", href: "https://github.com/aditya10avg/Protect" },
   {
     name: "Neural nets for quantum chemistry",
     body: "Message-passing graph networks that predict quantum properties of organic molecules, for drug discovery.",
@@ -207,19 +210,45 @@ export const builds: Build[] = [
   },
 ];
 
-export type Accolade = { name: string; detail: string };
+export type Accolade = { name: string; detail: string; year?: string; media?: Media[] };
 
 export const accolades: Accolade[] = [
-  { name: "Harvard Venture Tech Summer Program", detail: "100% scholarship, after one cold email" },
+  {
+    name: "Harvard Ventures-TECH Summer Program",
+    year: "2024",
+    detail: "Full financial aid. Completed, certificate signed by the executive director.",
+    media: [
+      { src: "/proof/hvtsp-certificate.webp", alt: "HVTSP certificate of completion, August 2024", caption: "Certificate of completion" },
+      { src: "/proof/hvtsp-letter.webp", alt: "HVTSP selection letter on full financial aid", caption: "Selection letter" },
+    ],
+  },
+  {
+    name: "LaunchX Online Entrepreneurship Program",
+    year: "2024",
+    detail: "Started at MIT, now independent. They covered $6,250 of the fee. I paid $250.",
+    media: [
+      { src: "/proof/launchx-admit.webp", alt: "LaunchX 2024 admission email", caption: "Admission" },
+      { src: "/proof/launchx-aid.webp", alt: "LaunchX financial support decision: $6,250 towards the fee", caption: "$6,250 in support" },
+    ],
+  },
+  {
+    name: "Piñata Pitch",
+    year: "2025",
+    detail: "Picked from 120 submissions, then represented Calley AI in the semifinals.",
+    media: [
+      { src: "/proof/pinata-email.webp", alt: "Piñata Pitch email: out of 120 submissions, we're proceeding with yours", caption: "Out of 120" },
+      { src: "/proof/pinata-certificate.webp", alt: "Piñata Pitch certificate of distinction for representing Calley AI at the semifinals", caption: "Certificate of distinction" },
+    ],
+  },
   { name: "Plaksha University Young Technology Scholars", detail: "100% scholarship, residential hardware and robotics program" },
-  { name: "MIT LaunchX", detail: "95% merit scholarship" },
   { name: "The Knowledge Society", detail: "90% scholarship, 95% entrance score. Declined for a schedule clash" },
   { name: "Antler", detail: "Selected into the global founder community" },
-  { name: "Pinata Pitch Competition", detail: "International finalist" },
+  {
+    name: "International Talent Hunt Olympiad",
+    year: "2018",
+    detail: "1st in class, 43rd in the state",
+    media: [{ src: "/proof/olympiad.webp", alt: "Olympiad certificate", caption: "Silverzone, 2018" }],
+  },
   { name: "CBSE Class X", detail: "95%, top 1 percentile nationally" },
-  { name: "State Science and Math Olympiad", detail: "45th in the state" },
   { name: "Kota", detail: "Merit scholarship for medical entrance coaching" },
 ];
-
-// Add photos here as { src: "/images/...", caption: "..." }. The strip stays hidden while empty.
-export const photos: { src: string; caption: string }[] = [];

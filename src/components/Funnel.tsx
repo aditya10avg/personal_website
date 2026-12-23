@@ -1,50 +1,67 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import type { FunnelStep } from "@/content";
+import { useInView } from "@/lib/useInView";
 
 const fmt = new Intl.NumberFormat("en-US");
 
-// Each bar is drawn to true scale against the first step, so the drop-off is honest.
-const Funnel = ({ steps }: { steps: FunnelStep[] }) => {
-  const ref = useRef<HTMLOListElement>(null);
-  const [on, setOn] = useState(false);
-  const max = steps[0]?.value ?? 1;
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+// Counts from 0 to the target once the funnel is visible. Shows the final number straight away
+// for people who have reduced motion turned on.
+const CountUp = ({ to, run, delay }: { to: number; run: boolean; delay: number }) => {
+  const [n, setN] = useState(0);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setOn(true);
+    if (!run) return;
+    if (reducedMotion()) {
+      setN(to);
       return;
     }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+    let raf = 0;
+    const duration = 1400;
+    const start = performance.now() + delay;
+    const tick = (now: number) => {
+      const t = Math.min(Math.max((now - start) / duration, 0), 1);
+      setN(Math.round(to * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [run, to, delay]);
+
+  return <>{fmt.format(n)}</>;
+};
+
+// Each bar is drawn to true scale against the first step, so the drop-off is honest.
+const Funnel = ({ steps }: { steps: FunnelStep[] }) => {
+  const { ref, inView } = useInView<HTMLOListElement>(0.25);
+  const max = steps[0]?.value ?? 1;
 
   return (
-    <ol ref={ref} className={`space-y-7 ${on ? "funnel-on" : ""}`}>
-      {steps.map((step) => {
+    <ol ref={ref} className={`space-y-8 ${inView ? "funnel-on" : ""}`}>
+      {steps.map((step, i) => {
         const pct = Math.max((step.value / max) * 100, 0.8);
+        const delay = i * 140;
         return (
           <li key={step.label}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <span className="font-mono font-semibold tabular-nums text-4xl sm:text-5xl md:text-6xl tracking-tight">
-                {fmt.format(step.value)}
+              <span className="font-sans font-semibold tabular-nums text-5xl sm:text-6xl md:text-7xl tracking-[-0.045em]">
+                <span className="sr-only">{fmt.format(step.value)}</span>
+                <span aria-hidden="true">
+                  <CountUp to={step.value} run={inView} delay={delay} />
+                </span>
               </span>
-              <span className="text-ash text-right">
+              <span className="text-stone text-right">
                 {step.label}
-                {step.note && <span className="text-bone ml-3">{step.note}</span>}
+                {step.note && <span className="ml-3 font-mono text-sm text-clay">{step.note}</span>}
               </span>
             </div>
-            <div className="mt-3 h-2 bg-raised" aria-hidden="true">
-              <div className="funnel-bar h-full bg-haldi" style={{ ["--w" as string]: `${pct}%` }} />
+            <div className="mt-3 h-1.5 rounded-full bg-rule/70" aria-hidden="true">
+              <div
+                className="funnel-bar h-full rounded-full bg-clay"
+                style={{ ["--w" as string]: `${pct}%`, ["--d" as string]: `${delay}ms` }}
+              />
             </div>
           </li>
         );
