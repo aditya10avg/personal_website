@@ -10,9 +10,10 @@
 
   body {
     @apply bg-paper text-ink font-sans antialiased;
-    font-size: 1.0625rem;
+    font-size: 0.9688rem;
     line-height: 1.6;
-    font-feature-settings: "ss01";
+    letter-spacing: -0.011em;
+    font-optical-sizing: auto;
   }
 
   ::selection {
@@ -37,11 +38,43 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-stone;
+    @apply font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-stone;
   }
 
   .section-title {
-    @apply font-sans font-semibold text-4xl md:text-5xl tracking-[-0.035em] leading-[1.02] text-ink;
+    @apply font-sans font-semibold text-[1.75rem] md:text-[2.375rem] tracking-[-0.032em] leading-[1.08] text-ink;
+  }
+
+  /* Thin progress line under the header that tracks how far down the page you are. */
+  .scroll-progress {
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* A soft, live "now building" dot. */
+  .live-dot {
+    @apply relative inline-flex h-2 w-2 rounded-full bg-moss;
+  }
+  .live-dot::after {
+    content: "";
+    @apply absolute inset-0 rounded-full bg-moss;
+    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    75%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  /* Images fade in once decoded, over a quiet sand placeholder, so nothing pops in. */
+  .img-fade {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .img-fade.is-loaded {
+    opacity: 1;
   }
 
   .tick {
@@ -55,15 +88,18 @@
   /* Scroll reveal: elements fade and rise once, as they enter the viewport. */
   .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
+    filter: blur(4px);
     transition:
-      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+      opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 1s cubic-bezier(0.2, 0.7, 0.2, 1),
+      filter 1s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--d, 0ms);
   }
   .reveal.in {
     opacity: 1;
     transform: none;
+    filter: none;
   }
 
   /* Funnel bars grow once, when the funnel scrolls into view. */
@@ -103,13 +139,10 @@
   }
 
   .proof-thumb {
-    @apply block overflow-hidden rounded-xl border border-rule bg-card shadow-soft transition-all duration-500 ease-out;
+    @apply block overflow-hidden rounded-xl border border-rule bg-sand shadow-soft transition-all duration-500 ease-out;
   }
   .proof-thumb:hover {
     @apply shadow-lift -translate-y-0.5;
-  }
-  .proof-thumb img {
-    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .proof-thumb:hover img {
     transform: scale(1.025);
@@ -140,15 +173,20 @@
   .reveal {
     opacity: 1;
     transform: none;
+    filter: none;
     transition: none;
+  }
+  .img-fade {
+    opacity: 1;
   }
   .funnel-bar,
   .proof-thumb,
-  .proof-thumb img {
+  .img-fade {
     transition: none;
   }
   .marquee-track,
   .float,
+  .live-dot::after,
   dialog.lightbox[open] .lightbox-inner {
     animation: none;
   }

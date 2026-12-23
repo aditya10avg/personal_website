@@ -7,11 +7,11 @@ const Chapter = ({ n, title, children }: { n: string; title: string; children: R
   <Reveal as="section" className="grid md:grid-cols-[12rem_1fr] gap-x-12 gap-y-4 pt-20">
     <div>
       <p className="eyebrow">{n}</p>
-      <h2 className="mt-2 text-2xl md:text-3xl font-semibold tracking-[-0.03em] leading-tight md:sticky md:top-24">
+      <h2 className="mt-2 text-xl md:text-2xl font-semibold tracking-[-0.03em] leading-tight md:sticky md:top-24">
         {title}
       </h2>
     </div>
-    <div className="max-w-measure space-y-5 text-lg leading-[1.75]">{children}</div>
+    <div className="max-w-measure space-y-5 text-[1.0625rem] leading-[1.75]">{children}</div>
   </Reveal>
 );
 
@@ -19,10 +19,10 @@ const Story = () => (
   <article className="mx-auto max-w-page px-5 md:px-8 pt-14 md:pt-24">
     <Reveal as="section" className="max-w-4xl">
       <p className="eyebrow">My story</p>
-      <h1 className="mt-4 font-semibold tracking-[-0.05em] leading-[0.95] text-5xl md:text-8xl">
+      <h1 className="mt-4 font-semibold tracking-[-0.05em] leading-[0.95] text-4xl md:text-6xl">
         From a village of <span className="font-serif italic font-normal text-clay">100 houses</span>.
       </h1>
-      <p className="mt-6 text-xl text-stone max-w-measure">
+      <p className="mt-6 text-lg text-stone max-w-measure">
         The long version: where I come from, what I've failed at, and where I'm going.
       </p>
     </Reveal>
@@ -31,8 +31,8 @@ const Story = () => (
       <Proof
         media={{
           src: "/proof/village.webp",
-          alt: "Satellite view of farm fields and houses around Chak Vitthalwada, Chandrapur district",
-          caption: "Chak Vitthalwada, from above",
+          alt: "Satellite view of farm fields and houses around my home village in Maharashtra",
+          caption: "Home, from above",
         }}
         aspect="aspect-[16/6]"
       />
@@ -40,9 +40,9 @@ const Story = () => (
 
     <Chapter n="01" title="Where I come from">
       <p>
-        I was born and raised in Chak Vitthalwada, a village in Chandrapur district, Maharashtra. About 100 houses. No
-        proper internet, no proper water supply. When I was in middle school the whole village had a handful of
-        smartphones, no laptop and no car.
+        I was born and raised in a small farming village in Maharashtra. About 100 houses. No proper internet, no
+        proper water supply. When I was in middle school the whole village had a handful of smartphones, no laptop and
+        no car.
       </p>
       <p>
         My father farms cotton, rice and wheat. Until about fifth grade I was up at 5 am with him, running our biogas
@@ -176,9 +176,10 @@ const Story = () => (
         builds the capital and the leverage for everything after it.
       </p>
       <p>
-        I lost my grandfather to cancer. The treatment cost more than my family could carry, and in my village two or
-        three people are diagnosed every year. That's why I'm studying biomedical engineering. Once I have the capital, I
-        want to put real money and deep-tech engineering into biology, to find cures for diseases that have none today.
+        Cancer is close to home for me. I've come across many cancer patients, including my own grandfather. The
+        treatment costs more than most families like mine can carry, and in my village two or three people are
+        diagnosed every year. That's why I'm studying biomedical engineering. Once I have the capital, I want to put
+        real money and deep-tech engineering into biology, to find cures for diseases that have none today.
       </p>
       <p>
         And I want to build motorsport in India into something people watch, the way the IPL made cricket a business.
@@ -188,7 +189,7 @@ const Story = () => (
 
     <Reveal as="section" className="grid md:grid-cols-[12rem_1fr] gap-x-12 pt-20">
       <div />
-      <p className="max-w-measure text-lg">
+      <p className="max-w-measure text-[1.0625rem]">
         That's the story so far. See <Link to="/" className="link">what I've done</Link>, or write to me at{" "}
         <a href={`mailto:${links.email}`} className="link">
           {links.email}

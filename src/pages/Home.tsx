@@ -30,13 +30,13 @@ const Section = ({
   intro?: React.ReactNode;
   children: React.ReactNode;
 }) => (
-  <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-page px-5 md:px-8 pt-28 md:pt-36 scroll-mt-14">
+  <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-page px-5 md:px-8 pt-24 md:pt-32 scroll-mt-14">
     <Reveal>
       <p className="eyebrow">{eyebrow}</p>
       <h2 id={`${id}-title`} className="section-title mt-3 max-w-3xl">
         {title}
       </h2>
-      {intro && <div className="mt-5 max-w-measure text-lg text-stone">{intro}</div>}
+      {intro && <div className="mt-5 max-w-measure text-[1.0625rem] text-stone">{intro}</div>}
     </Reveal>
     <div className="mt-12 md:mt-16">{children}</div>
   </section>
@@ -55,18 +55,26 @@ const Home = () => (
       <div className="grid lg:grid-cols-[1fr_20rem] gap-12 lg:gap-16 items-start">
         <div>
           <Reveal>
-            <p className="eyebrow">20 · Mumbai · GTM, growth, AI agents</p>
-            <h1 className="mt-5 font-sans font-semibold tracking-[-0.055em] leading-[0.9] text-[clamp(3.6rem,10vw,8.5rem)]">
-              Aditya
-              <br />
-              Gayakwad<span className="text-clay">.</span>
+            <a
+              href={links.growsta}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-rule bg-card px-3.5 py-1.5 text-[0.8125rem] text-stone shadow-soft hover:text-ink hover:border-clay/40 transition-colors duration-300"
+            >
+              <span className="live-dot" aria-hidden="true" />
+              Now building Growsta, the AI growth team for small businesses
+              <span aria-hidden="true">→</span>
+            </a>
+            <h1 className="mt-7 font-sans font-semibold tracking-[-0.045em] leading-[0.98] text-[clamp(2.5rem,5.6vw,4.25rem)]">
+              Aditya Gayakwad<span className="text-clay">.</span>
             </h1>
+            <p className="mt-3 eyebrow">20 · Mumbai · GTM, growth, AI agents</p>
           </Reveal>
 
-          <Reveal delay={120} className="mt-10 max-w-measure space-y-5 text-lg">
+          <Reveal delay={120} className="mt-8 max-w-measure space-y-4 text-[1.0625rem] leading-relaxed">
             <p>
-              I grew up in a 100-house farming village in Maharashtra and learned to code on a phone, 13 km from the
-              nearest WiFi. Now I build growth systems, and{" "}
+              I grew up in a small farming village in Maharashtra and learned to code on a phone, 13 km from the nearest
+              WiFi. Now I build growth systems, and{" "}
               <span className="font-serif italic text-[1.2em] text-clay">companies</span>.
             </p>
             <p>
@@ -78,14 +86,14 @@ const Home = () => (
 
           <Reveal delay={200} className="mt-8 max-w-measure">
             <p className="text-stone">In the past, I:</p>
-            <ul className="mt-3 space-y-3 text-lg">
+            <ul className="mt-3 space-y-3 text-[1.0625rem]">
               {pastList.map((item) => (
                 <li key={item} className="tick">
                   {item}
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-lg">
+            <p className="mt-8 text-[1.0625rem]">
               The long version is <Link to="/story" className="link">my story</Link>. Fastest way to reach me is{" "}
               <a href={`mailto:${links.email}`} className="link">
                 email
@@ -142,7 +150,7 @@ const Home = () => (
       <dl className="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-4">
         {bestCampaigns.map((c, i) => (
           <Reveal key={c.label} delay={i * 80} className="rounded-2xl border border-rule bg-card p-5 md:p-6 shadow-soft">
-            <dt className="font-semibold tabular-nums text-4xl md:text-5xl tracking-[-0.04em] text-clay">{c.value}</dt>
+            <dt className="font-semibold tabular-nums text-3xl md:text-4xl tracking-[-0.04em] text-clay">{c.value}</dt>
             <dd className="mt-2 text-ink leading-snug">
               {c.label}
               {c.detail && <span className="block text-stone text-sm mt-1 font-mono">{c.detail}</span>}
@@ -195,7 +203,7 @@ const Home = () => (
               className="rounded-3xl border border-rule bg-card p-6 md:p-7 shadow-soft flex flex-col"
             >
               {e.tag && <p className="eyebrow">{e.tag}</p>}
-              <h3 className="mt-2 text-2xl font-semibold tracking-[-0.025em]">{e.title}</h3>
+              <h3 className="mt-2 text-xl font-semibold tracking-[-0.025em]">{e.title}</h3>
               <p className="mt-3 text-stone">{e.body}</p>
               <div className={`mt-6 grid gap-3 ${e.media && e.media.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
                 {e.media?.map((m) => (
@@ -211,7 +219,7 @@ const Home = () => (
           .filter((e) => !e.media)
           .map((e, i) => (
             <Reveal as="li" key={e.title} delay={i * 90} className="rounded-3xl border border-dashed border-rule p-6 md:p-7">
-              <h3 className="text-xl font-semibold tracking-[-0.02em]">{e.title}</h3>
+              <h3 className="text-[1.125rem] font-semibold tracking-[-0.02em]">{e.title}</h3>
               <p className="mt-2 text-stone">{e.body}</p>
             </Reveal>
           ))}
@@ -228,7 +236,7 @@ const Home = () => (
           >
             <div>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                <h3 className="text-4xl md:text-5xl font-semibold tracking-[-0.045em]">
+                <h3 className="text-3xl md:text-[2.25rem] font-semibold tracking-[-0.04em]">
                   {v.link ? (
                     <a href={v.link.href} target="_blank" rel="noopener noreferrer" className="hover:text-clay transition-colors duration-300">
                       {v.name}
@@ -270,15 +278,15 @@ const Home = () => (
     <Section id="accolades" eyebrow="Got in, got picked" title="Programs that said yes.">
       <ul className="grid md:grid-cols-3 gap-5">
         {accolades
-          .filter((a) => a.media && a.media.length > 1)
+          .filter((a) => a.media)
           .map((a, i) => (
-            <Reveal as="li" key={a.name} delay={i * 100} className="rounded-3xl border border-rule bg-card p-6 shadow-soft">
+            <Reveal as="li" key={a.name} delay={(i % 3) * 100} className="rounded-3xl border border-rule bg-card p-6 shadow-soft">
               <p className="eyebrow">{a.year}</p>
-              <h3 className="mt-2 text-xl font-semibold tracking-[-0.02em] leading-snug">{a.name}</h3>
+              <h3 className="mt-2 text-[1.125rem] font-semibold tracking-[-0.02em] leading-snug">{a.name}</h3>
               <p className="mt-2 text-stone">{a.detail}</p>
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className={`mt-5 grid gap-3 ${a.media!.length > 1 ? "grid-cols-2" : "grid-cols-1"}`}>
                 {a.media?.map((m) => (
-                  <Proof key={m.src} media={m} aspect="aspect-[4/3]" />
+                  <Proof key={m.src} media={m} aspect={a.media!.length > 1 ? "aspect-[4/3]" : "aspect-[16/8]"} />
                 ))}
               </div>
             </Reveal>
@@ -288,7 +296,7 @@ const Home = () => (
       <Reveal className="mt-10">
         <ul className="divide-y divide-rule border-y border-rule">
           {accolades
-            .filter((a) => !a.media || a.media.length < 2)
+            .filter((a) => !a.media)
             .map((a) => (
               <li key={a.name} className="py-4 grid sm:grid-cols-[1fr_1fr] gap-x-8 gap-y-1">
                 <span className="font-medium">{a.name}</span>
@@ -304,7 +312,7 @@ const Home = () => (
         {roles.map((r, i) => (
           <Reveal as="li" key={r.org} delay={i * 90} className="rounded-3xl border border-rule bg-card p-6 md:p-7 shadow-soft">
             <p className="font-mono text-sm text-stone">{r.years}</p>
-            <h3 className="mt-2 text-2xl font-semibold tracking-[-0.025em]">{r.org}</h3>
+            <h3 className="mt-2 text-xl font-semibold tracking-[-0.025em]">{r.org}</h3>
             <p className="mt-0.5 text-clay">{r.title}</p>
             <p className="mt-3 text-stone">{r.body}</p>
           </Reveal>
@@ -324,7 +332,7 @@ const Home = () => (
             {b.image && (
               <Proof media={{ src: b.image, alt: b.name }} aspect="aspect-[4/3]" className="mb-5" />
             )}
-            <h3 className="text-xl font-semibold tracking-[-0.02em]">
+            <h3 className="text-[1.125rem] font-semibold tracking-[-0.02em]">
               {b.href ? (
                 <a href={b.href} target="_blank" rel="noopener noreferrer" className="link">
                   {b.name} ↗
@@ -341,12 +349,12 @@ const Home = () => (
 
     <Section id="contact" eyebrow="Say hi" title="Building something ambitious? Write to me.">
       <Reveal className="rounded-[2rem] bg-ink text-card p-8 md:p-14">
-        <p className="max-w-measure text-lg text-card/75">
+        <p className="max-w-measure text-[1.0625rem] text-card/75">
           Hiring for growth, starting something, or just want to trade notes on GTM and AI agents. I reply to every email.
         </p>
         <a
           href={`mailto:${links.email}`}
-          className="mt-6 inline-block text-2xl md:text-4xl font-semibold tracking-[-0.03em] break-all underline decoration-card/30 underline-offset-[0.25em] hover:decoration-clay hover:text-[#E9A27F] transition-colors duration-300"
+          className="mt-6 inline-block text-xl md:text-3xl font-semibold tracking-[-0.03em] break-all underline decoration-card/30 underline-offset-[0.25em] hover:decoration-clay hover:text-[#E9A27F] transition-colors duration-300"
         >
           {links.email}
         </a>

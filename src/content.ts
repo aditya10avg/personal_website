@@ -73,7 +73,7 @@ export const experiments: Experiment[] = [
     title: "One email to Harvard",
     body: "I couldn't pay the application fee for the Harvard Ventures-TECH Summer Program, so I wrote and asked for a waiver. The organiser who replied covered my fee himself. Then I got in on full financial aid.",
     media: [
-      { src: "/proof/hvtsp-reply.webp", alt: "Reply from the Harvard program organiser offering to cover the application fee personally", caption: "The reply, 1 May 2024" },
+      { src: "/proof/hvtsp-reply.webp", alt: "Reply from the Harvard program organiser offering to cover the application fee personally. Sender's name blurred", caption: "The reply, 1 May 2024. Name blurred." },
       { src: "/proof/hvtsp-letter.webp", alt: "HVTSP selection letter: selected on full financial aid", caption: "Selected on full financial aid" },
     ],
   },
@@ -103,7 +103,7 @@ export const experiments: Experiment[] = [
     tag: "Childhood",
     title: "Learned to code on a phone",
     body: "No laptop, no home internet. To download anything I travelled 13 km to the nearest WiFi.",
-    media: [{ src: "/proof/village.webp", alt: "Satellite view of farm fields around Chak Vitthalwada village", caption: "Home, from above" }],
+    media: [{ src: "/proof/village.webp", alt: "Satellite view of farm fields around my home village", caption: "Home, from above" }],
   },
   {
     title: "Homework arbitrage",
@@ -254,8 +254,14 @@ export const accolades: Accolade[] = [
   {
     name: "International Talent Hunt Olympiad",
     year: "2018",
-    detail: "1st in class, 43rd in the state",
-    media: [{ src: "/proof/olympiad.webp", alt: "Olympiad certificate", caption: "Silverzone, 2018" }],
+    detail: "1st in my class and 43rd in the state, at an olympiad I lobbied my school into.",
+    media: [
+      {
+        src: "/proof/olympiad.webp",
+        alt: "International Talent Hunt Olympiad 2018 certificate: Class 7, 1st in class, state rank 43",
+        caption: "Certificate, Silverzone 2018",
+      },
+    ],
   },
   { name: "CBSE Class X", detail: "95%, top 1 percentile nationally" },
   { name: "Kota", detail: "Merit scholarship for medical entrance coaching" },

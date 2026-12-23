@@ -46,7 +46,7 @@ const Funnel = ({ steps }: { steps: FunnelStep[] }) => {
         return (
           <li key={step.label}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <span className="font-sans font-semibold tabular-nums text-5xl sm:text-6xl md:text-7xl tracking-[-0.045em]">
+              <span className="font-sans font-semibold tabular-nums text-4xl sm:text-5xl md:text-[3.5rem] tracking-[-0.045em]">
                 <span className="sr-only">{fmt.format(step.value)}</span>
                 <span aria-hidden="true">
                   <CountUp to={step.value} run={inView} delay={delay} />
