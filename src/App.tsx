@@ -1,35 +1,21 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import HeroSection from "./components/HeroSection";
-import ProjectsSection from "./components/ProjectsSection";
-import QuotesSection from "./components/QuotesSection";
-import ContactSection from "./components/ContactSection";
-import Footer from "./components/Footer";
-import QuotesPage from "./pages/QuotesPage";
-import { ThemeProvider } from "@/hooks/useTheme";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Layout from "@/components/Layout";
+import Home from "@/pages/Home";
+import Story from "@/pages/Story";
+import QuotesPage from "@/pages/QuotesPage";
+import NotFound from "@/pages/NotFound";
 
-const MainContent = () => (
-  <>
-    <main>
-      <HeroSection />
-      <ProjectsSection />
-      <QuotesSection />
-      <ContactSection />
-    </main>
-    <Footer />
-  </>
+const App = () => (
+  <BrowserRouter>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/story" element={<Story />} />
+        <Route path="/quotes" element={<QuotesPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  </BrowserRouter>
 );
-
-const App = () => {
-  return (
-    <ThemeProvider>
-      <Router>
-        <Routes>
-          <Route path="/" element={<MainContent />} />
-          <Route path="/quotes" element={<QuotesPage />} />
-        </Routes>
-      </Router>
-    </ThemeProvider>
-  );
-};
 
 export default App;

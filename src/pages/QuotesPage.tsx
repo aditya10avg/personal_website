@@ -1,4 +1,4 @@
-const quotes = [
+﻿const quotes = [
   {
     text: "Be impatient with action and patient with result.",
   },
@@ -63,29 +63,24 @@ const quotes = [
  
 ];
 
-const QuotesPage = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <div className="container max-w-6xl mx-auto px-4 md:px-0 py-16">
-        <div className="ml-0 md:-ml-4">
-          <h1 className="text-3xl font-jura font-semibold mb-12">
-            Best Quotes I have ever heard
-          </h1>
-
-          <div className="space-y-2 text-lg font-jura">
-            {quotes.map((quote, index) => (
-              <div 
-                key={index} 
-                className="p-4 bg-transparent"
-              >
-                <p className="text-base md:text-lg">"{quote.text}"</p>
-              </div>
-            ))}
-          </div>
-        </div>
+const QuotesPage = () => (
+  <section className="mx-auto max-w-page px-5 md:px-8 pt-16 md:pt-24">
+    <div className="grid md:grid-cols-[14rem_1fr] gap-x-12 gap-y-8">
+      <div />
+      <div className="max-w-measure">
+        <h1 className="font-display font-bold tracking-[-0.02em] leading-[0.95] text-5xl md:text-6xl">
+          Best quotes I have ever heard
+        </h1>
+        <ul className="mt-12 divide-y divide-rule border-y border-rule">
+          {quotes.map((quote, index) => (
+            <li key={index} className="py-5 text-lg">
+              "{quote.text}"
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
-  );
-};
+  </section>
+);
 
-export default QuotesPage; 
+export default QuotesPage;
