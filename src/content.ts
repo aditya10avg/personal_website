@@ -157,7 +157,7 @@ export const ventures: Venture[] = [
     role: "Co-founder",
     years: "2024 – 2025",
     summary:
-      "A voice AI agent that cold-calls leads, qualifies them and books meetings for sales and recruitment teams. Started during the Harvard program. We wound it down when my co-founder left for university in the US.",
+      "A voice AI agent that cold-calls leads, qualifies them and books meetings for sales and recruitment teams. Started during the Harvard program. A team of three. We wound it down together when my co-founders chose university and I chose to keep building.",
     facts: [
       "Working prototype in 8 days",
       "20+ customer discovery calls in the first month",

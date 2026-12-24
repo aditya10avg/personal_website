@@ -108,10 +108,15 @@ const Story = () => (
 
     <Chapter n="04" title="Two companies that didn't make it">
       <p>
-        At 18 I co-founded Calley AI, a voice AI agent for sales and recruitment teams, with people I met at the Harvard
-        program. I spoke to more than 20 potential customers in the first month, we shipped in 8 days, and we got
-        pipeline and pilot requests. Then my co-founder chose university, and I wanted to build something for ten years.
-        I tried to continue alone. Being solo was tough and lonely, and I stopped.
+        At 18 I co-founded Calley AI, a voice AI agent for sales and recruitment teams, with two people I met at the
+        Harvard program. I spoke to more than 20 potential customers in the first month, we shipped in 8 days, and we got
+        pipeline and pilot requests.
+      </p>
+      <p>
+        Working with them was so much fun. We were a team of three, and they taught me to stop sweating the small stuff
+        and to keep stepping outside my comfort zone. Then we reached a fork: they chose university, and I wanted to
+        build something for the next ten years. It was a mutual call, not a breakup.
+        I tried to keep going alone, but building solo was tough and lonely, so I stopped.
       </p>
       <p>
         Then I built Essora, sales intelligence for long enterprise sales cycles. Twenty startups onboarded in 30 days and
@@ -127,7 +132,7 @@ const Story = () => (
       <ul className="space-y-2">
         <li className="tick">Sell before you build.</li>
         <li className="tick">Pick a niche you can defend.</li>
-        <li className="tick">A co-founder's commitment matters more than their skill.</li>
+        <li className="tick">Find co-founders who want the same timeline as you.</li>
       </ul>
     </Chapter>
 
